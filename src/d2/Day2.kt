@@ -2,12 +2,11 @@ package d2
 
 import Day
 
-class Day2 : Day() {
-    override val day = 2
+class Day2 : Day(2) {
 
     private val distances = getTransitionDistances()
 
-    override fun solveInternal1(input: String) {
+    override fun solve1() {
         var current = PATTERN.first()
         var steps = 0
 
@@ -19,8 +18,8 @@ class Day2 : Day() {
         println(steps)
     }
 
-    override fun solveInternal2(input: String) {
-        var remainingInstructions = StringBuilder(input)
+    override fun solve2() {
+        val remainingInstructions = StringBuilder(input)
         var current = PATTERN.first()
         var steps = 0
 

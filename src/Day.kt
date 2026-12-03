@@ -1,31 +1,15 @@
 import java.io.File
 
-abstract class Day {
-    abstract val day: Int
-    abstract fun solveInternal1(input: String)
-    abstract fun solveInternal2(input: String)
+abstract class Day(val day: Int) {
+    var input: String = ""
+    abstract fun solve1()
+    abstract fun solve2()
 
-    fun getInput(): String {
+    init {
+        input = readInput()
+    }
+
+    private fun readInput(): String {
         return File("src/d$day/input").readText()
-    }
-
-    fun getTestInput(): String {
-        return File("src/d$day/test_input").readText()
-    }
-
-    fun solveTest1() {
-        solveInternal1(getTestInput())
-    }
-
-    fun solve1() {
-        solveInternal1(getInput())
-    }
-
-    fun solveTest2() {
-        solveInternal2(getTestInput())
-    }
-
-    fun solve2() {
-        solveInternal2(getInput())
     }
 }

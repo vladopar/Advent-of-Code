@@ -2,12 +2,9 @@ package d1
 
 import Day
 
-class Day1 : Day() {
-    override val day = 1
+class Day1 : Day(1) {
 
-    override fun solveInternal1(input: String) {
-        val map = getSortedEntries(input)
-
+    override fun solve1() {
         val result = map
             .take(3)
             .fold(1) { acc, value -> acc * value.key }
@@ -15,15 +12,15 @@ class Day1 : Day() {
         println(result)
     }
 
-    override fun solveInternal2(input: String) {
-        val map = getSortedEntries(input)
-
+    override fun solve2() {
         val result = map
             .takeLast(3)
             .fold(1) { acc, value -> acc * value.key }
 
         println(result)
     }
+
+    private val map = getSortedEntries(input)
 
     private fun getSortedEntries(input: String): List<Map.Entry<Int, Int>> {
         val mapped = input
